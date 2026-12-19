@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from app.config import Settings
 from app.db.repo import MistakeItem, UpgradeItem, VocabItem
 from app.llm.jsonutil import extract_json_object
-from app.llm.gateway import LLMResult, VercelAIGatewayClient
+from app.llm.openrouter import LLMResult, OpenRouterClient
 from app.prompts import render
 
 logger = logging.getLogger(__name__)
@@ -162,7 +162,7 @@ def build_analyst_input(
 
 
 class Analyst:
-    def __init__(self, llm: VercelAIGatewayClient, settings: Settings) -> None:
+    def __init__(self, llm: OpenRouterClient, settings: Settings) -> None:
         self._llm = llm
         self._settings = settings
 
