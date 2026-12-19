@@ -15,7 +15,7 @@ from app.bot.middlewares import DbSessionMiddleware, UserMiddleware
 from app.config import Settings, get_settings
 from app.db.session import create_engine, create_session_factory
 from app.features import FeatureFlags
-from app.llm.gateway import VercelAIGatewayClient
+from app.llm.openrouter import OpenRouterClient
 from app.services.analyst import Analyst
 from app.services.companion import Companion
 from app.services.dialog import BackgroundTasks, DialogService
@@ -48,11 +48,11 @@ def setup_logging(level: str) -> None:
     logging.getLogger("httpx").setLevel(logging.WARNING)
 
 
-def build_llm(settings: Settings, http: httpx.AsyncClient) -> VercelAIGatewayClient:
-    return VercelAIGatewayClient(
+def build_llm(settings: Settings, http: httpx.AsyncClient) -> OpenRouterClient:
+    return OpenRouterClient(
         http,
-        api_key=settings.ai_gateway_api_key,
-        base_url=settings.ai_gateway_base_url,
+        api_key=settings.openrouter_api_key,
+        base_url=settings.openrouter_base_url,
         timeout=settings.llm_timeout_seconds,
     )
 
