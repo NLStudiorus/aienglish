@@ -13,11 +13,11 @@ class Settings(BaseSettings):
     admin_ids: Annotated[list[int], NoDecode] = []
     bot_username: str = ""  # для ссылок-приглашений; пусто — узнаём у Telegram (getMe)
 
-    # LLM (Vercel AI Gateway)
-    ai_gateway_api_key: str
-    ai_gateway_base_url: str = "https://ai-gateway.vercel.sh/v1"
+    # LLM (OpenRouter)
+    openrouter_api_key: str
+    openrouter_base_url: str = "https://openrouter.ai/api/v1"
     companion_model: str = "google/gemini-3.8-flash"
-    companion_fallback_model: str = "alibaba/qwen3-vl-instruct"
+    companion_fallback_model: str = "qwen/qwen3-vl-235b-a22b-instruct"
     analyst_model: str = "google/gemini-3.5-flash-lite"
     summary_model: str = "google/gemini-3.5-flash-lite"
     # Глубина «размышлений» reasoning-моделей: none|minimal|low|medium|high. Пусто — не передаём.
@@ -34,7 +34,7 @@ class Settings(BaseSettings):
     tts_output_format: str = "opus_48000_64"
     voice_us_casual: str = "bIHbv24MWmeRgasZH58o"
     voice_uk_casual: str = "Xb7hH8MSUJpSbSDYk0k2"
-    # Цены для учёта расходов в `usage` (стоимость LLM берётся из AI Gateway).
+    # Цены для учёта расходов в `usage` (LLM-стоимость OpenRouter отдаёт сам).
     stt_usd_per_hour: float = 0.22
     tts_usd_per_1k_chars: float = 0.04
 
